@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>APWM — Academic Physics & Mathematics</title>
+<meta name="claude:search" content="Study with Amaan is a bilingual Tamil and English physics and mathematics learning website with chapter portals, formula library, calculators, unit converter, MCQ practice, search and a student dashboard. Dark navy theme with glassmorphism cards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+Tamil:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a1433;--bg2:#101d45;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--txt:#fff;--mut:#b9c6e6;--blue:#2f7cff;--turq:#2de2e6;--grad:linear-gradient(135deg,#2f7cff,#2de2e6);color-scheme:dark}
+[data-theme="light"]{--bg:#eef4ff;--bg2:#dfe9ff;--card:rgba(255,255,255,.7);--line:rgba(10,20,51,.12);--txt:#0a1433;--mut:#3a4a72;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,"Noto Sans Tamil",system-ui,sans-serif;background:radial-gradient(1200px 600px at 10% -10%,#1a3a8a55,transparent),radial-gradient(900px 500px at 110% 10%,#0e7c8a55,transparent),var(--bg);color:var(--txt);min-height:100vh;line-height:1.6;transition:background .3s,color .3s}
+[lang="ta"] body,body.ta{font-family:"Noto Sans Tamil",Inter,sans-serif}
+a{color:inherit;text-decoration:none}
+button,select,input,textarea{font:inherit;color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 75%,transparent);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+nav .wrap{display:flex;align-items:center;gap:14px;height:64px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo-img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
+.brand .logo{font-size:1.1rem}
+.logo{font-weight:800;font-size:1.3rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.links a{padding:7px 12px;border-radius:10px;font-size:.92rem;color:var(--mut);cursor:pointer}
+.links a:hover,.links a.on{background:var(--card);color:var(--txt)}
+.ctrl{display:flex;gap:8px}
+.ctrl button,.ctrl select{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;cursor:pointer;backdrop-filter:blur(8px)}
+.hero{padding:70px 20px 50px;text-align:center;position:relative;isolation:isolate;margin-top:10px;border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+.hero-bg{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,20,51,.55),rgba(10,20,51,.92)),url(media/banner.jpg) center/cover no-repeat}
+[data-theme="light"] .hero-bg{background:linear-gradient(180deg,rgba(238,244,255,.6),rgba(238,244,255,.94)),url(media/banner.jpg) center/cover no-repeat}
+.gal img{width:100%;height:210px;object-fit:cover;border-radius:16px;display:block;margin-bottom:12px;border:1px solid var(--line)}
+.gal h3{font-size:1.02rem}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;line-height:1.15}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{color:var(--mut);margin:14px auto 0;max-width:640px;font-size:1.05rem}
+.tag{display:inline-block;margin-top:18px;font-weight:600;color:var(--turq)}
+.orb{position:relative;margin:30px auto 0;width:min(320px,80vw);height:120px;opacity:.9}
+.orb span{position:absolute;inset:0;margin:auto;border:1.5px solid var(--turq);border-radius:50%;animation:spin 14s linear infinite;opacity:.5}
+.orb span:nth-child(2){transform:scale(.7) rotate(60deg);border-color:var(--blue);animation-duration:9s}
+.orb span:nth-child(3){transform:scale(.45) rotate(-30deg);animation-duration:6s}
+.formula{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:serif;font-style:italic;color:var(--txt);font-size:1.1rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+section.block{padding:40px 0}
+h2{font-size:1.6rem;margin-bottom:6px}
+.lead{color:var(--mut);margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;backdrop-filter:blur(12px);transition:transform .25s,border-color .25s;cursor:pointer;position:relative}
+.card:hover{transform:translateY(-4px);border-color:var(--turq)}
+.card h3{font-size:1.05rem;margin-bottom:4px}
+.card p{color:var(--mut);font-size:.9rem}
+.badge{font-size:.72rem;color:var(--turq);border:1px solid var(--turq);border-radius:99px;padding:1px 8px;display:inline-block;margin-top:8px}
+.star{position:absolute;top:12px;right:12px;background:none;border:0;cursor:pointer;font-size:1.1rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;backdrop-filter:blur(14px);margin-top:20px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text],input[type=number],select,textarea{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-width:0}
+textarea{width:100%;min-height:90px}
+.btn{background:var(--grad);border:0;border-radius:12px;padding:10px 18px;color:#fff;font-weight:600;cursor:pointer}
+.btn.ghost{background:var(--card);border:1px solid var(--line);color:var(--txt)}
+.out{font-size:1.2rem;font-weight:600;color:var(--turq);margin-top:14px;min-height:1.6em;word-break:break-word}
+.tag2{color:var(--mut);font-size:.85rem}
+.notice{border-left:3px solid var(--turq);padding:10px 14px;background:var(--card);border-radius:10px;color:var(--mut);font-size:.92rem;margin-top:14px}
+.hidden{display:none!important}
+.mcq{margin-top:12px}.mcq p{font-weight:600;margin-bottom:8px}
+.mcq label{display:block;padding:8px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer}
+.bar{height:10px;background:var(--bg2);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--grad);width:0;transition:width .4s}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.stat b{font-size:1.8rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:block}
+.detail .sec{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.detail .sec h4{margin-bottom:4px}
+.pill{display:inline-block;padding:4px 10px;border-radius:99px;background:var(--bg2);margin:3px;font-size:.85rem;border:1px solid var(--line)}
+footer{margin-top:50px;border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between}
+footer a{margin-right:14px;cursor:pointer}
+.fade{animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:640px){.links{margin-left:0;width:100%}.hero{padding-top:40px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <div class="logo brand"><img src="media/logo-blue.png" alt="Study with Amaan logo" class="logo-img"><span>Study with Amaan</span></div>
+  <div class="links" id="links"></div>
+  <div class="ctrl">
+    <select id="langSel" aria-label="Language"><option value="en">English</option><option value="ta">தமிழ்</option></select>
+    <button id="themeBtn" aria-label="Toggle theme">🌓</button>
+  </div>
+</div></nav>
+
+<main id="app" class="wrap"></main>
+
+<footer><div class="wrap">
+  <div><div class="brand"><img src="media/logo-blue.png" alt="" class="logo-img"><b class="logo">Study with Amaan</b></div><div id="tagline"></div></div>
+  <div id="footLinks"></div>
+  <div><a href="https://www.youtube.com/@StudyWithamaan" target="_blank" rel="noopener">YouTube</a><a href="https://jezadigitalservices-arch.github.io/studywithaman.github.io/" target="_blank" rel="noopener">Course site</a><a href="https://wa.me/94715918797" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+94715918797">+94 715 918 797</a></div>
+  <div class="tag2" id="copy"></div>
+</div></footer>
+
+<script>
+const UI = {
+  en:{home:"Home",physics:"Physics",maths:"Mathematics",tools:"Tools",search:"Search",dash:"Dashboard",
+    tagline:"Understand More. Achieve More.",heroH:"Discover the Science Behind Everything.",
+    heroSub:"A bilingual Tamil and English learning portal for Physics and Mathematics — theory, formulas, worked examples and practice.",
+    welcome:"Welcome to APWM",welcomeTxt:"Start with a subject, use the study tools, or search any topic, formula or note.",
+    subjects:"Subjects",physCards:"Physics",mathCards:"Mathematics",featured:"Featured learning resources",popular:"Popular lessons",
+    fotd:"Formula of the day",videos:"Latest educational videos",practice:"Practice & examinations",studentRes:"Student learning resources",
+    soon:"Content coming soon",soonTxt:"This material has not been added yet. No fake downloads or video links are shown.",
+    comingBadge:"Coming soon",open:"Open",back:"← Back",
+    secTheory:"Theory notes",secDef:"Important definitions",secFormula:"Formulas",secDiag:"Diagrams",secWorked:"Worked examples",secNum:"Solved numerical problems",secMcq:"MCQ questions",secEx:"Practice exercises",secPdf:"PDF notes",
+    tools_title:"Study tools",toolsLead:"Working calculators and practice tools.",
+    sci:"Scientific calculator",sciBtn:"Evaluate",sciPh:"e.g. sin(30*pi/180)+2^3",
+    formulaLib:"Formula library",unitConv:"Unit converter",physCalc:"Physics calculator",mathCalc:"Mathematics calculator",
+    eqSolver:"Quadratic equation solver",timer:"Study timer",mcq:"MCQ practice",
+    calc:"Calculate",solve:"Solve",start:"Start",pause:"Pause",reset:"Reset",check:"Check answers",
+    value:"Value",from:"From",to:"To",
+    dashTitle:"Student dashboard",progress:"Learning progress",completed:"Completed lessons",notes:"Saved notes",
+    scores:"Practice scores",recent:"Recently viewed",bookmarks:"Personal bookmarks",noItems:"Nothing yet.",
+    saveNote:"Save note",notePh:"Write a note...",searchTitle:"Search",searchPh:"Search topics, formulas, notes — English or Tamil",
+    noRes:"No results found.",toggleDone:"Mark complete",unmark:"Unmark",bookmark:"Bookmark",
+    links_t:"Our websites & channel",yt:"YouTube channel",oldSite:"Previous course website",
+    visual:"Visual learning",neuralT:"Neural networks",aiT:"Artificial intelligence",cityT:"Future cities",
+    contact:"Contact",contactTitle:"Contact us",whatsapp:"WhatsApp",call:"Call",contactTxt:"Ask a question or get in touch directly.",
+    footer:"© Study with Amaan — Academic Physics & Mathematics",
+    selectSubj:"Select a formula"},
+  ta:{home:"முகப்பு",physics:"இயற்பியல்",maths:"கணிதம்",tools:"கருவிகள்",search:"தேடல்",dash:"டாஷ்போர்டு",
+    tagline:"மேலும் புரிந்துகொள்ளுங்கள். மேலும் சாதியுங்கள்.",heroH:"அனைத்திற்குப் பின்னால் உள்ள அறிவியலைக் கண்டறியுங்கள்.",
+    heroSub:"இயற்பியல் மற்றும் கணிதத்திற்கான தமிழ் மற்றும் ஆங்கில கற்றல் தளம் — கோட்பாடுகள், சூத்திரங்கள், எடுத்துக்காட்டுகள் மற்றும் பயிற்சி.",
+    welcome:"APWM-க்கு வரவேற்கிறோம்",welcomeTxt:"ஒரு பாடத்துடன் தொடங்குங்கள், கற்றல் கருவிகளைப் பயன்படுத்துங்கள், அல்லது எந்தத் தலைப்பையும் தேடுங்கள்.",
+    subjects:"பாடங்கள்",physCards:"இயற்பியல்",mathCards:"கணிதம்",featured:"சிறப்பு கற்றல் வளங்கள்",popular:"பிரபலமான பாடங்கள்",
+    fotd:"இன்றைய சூத்திரம்",videos:"சமீபத்திய கல்வி காணொளிகள்",practice:"பயிற்சி மற்றும் தேர்வுகள்",studentRes:"மாணவர் கற்றல் வளங்கள்",
+    soon:"உள்ளடக்கம் விரைவில்",soonTxt:"இந்தப் பொருள் இன்னும் சேர்க்கப்படவில்லை. போலி பதிவிறக்கங்கள் காட்டப்படுவதில்லை.",
+    comingBadge:"விரைவில்",open:"திற",back:"← பின்செல்",
+    secTheory:"கோட்பாட்டுக் குறிப்புகள்",secDef:"முக்கிய வரையறைகள்",secFormula:"சூத்திரங்கள்",secDiag:"வரைபடங்கள்",secWorked:"தீர்க்கப்பட்ட எடுத்துக்காட்டுகள்",secNum:"தீர்க்கப்பட்ட எண் கணக்குகள்",secMcq:"பல தேர்வு வினாக்கள்",secEx:"பயிற்சிகள்",secPdf:"PDF குறிப்புகள்",
+    tools_title:"கற்றல் கருவிகள்",toolsLead:"செயல்படும் கணிப்பான்கள் மற்றும் பயிற்சி கருவிகள்.",
+    sci:"அறிவியல் கணிப்பான்",sciBtn:"கணக்கிடு",sciPh:"எ.கா. sin(30*pi/180)+2^3",
+    formulaLib:"சூத்திர நூலகம்",unitConv:"அலகு மாற்றி",physCalc:"இயற்பியல் கணிப்பான்",mathCalc:"கணித கணிப்பான்",
+    eqSolver:"இருபடிச் சமன்பாடு தீர்வி",timer:"படிப்பு நேரம்",mcq:"MCQ பயிற்சி",
+    calc:"கணக்கிடு",solve:"தீர்",start:"தொடங்கு",pause:"இடைநிறுத்து",reset:"மீட்டமை",check:"விடைகளைச் சரிபார்",
+    value:"மதிப்பு",from:"இருந்து",to:"வரை",
+    dashTitle:"மாணவர் டாஷ்போர்டு",progress:"கற்றல் முன்னேற்றம்",completed:"முடித்த பாடங்கள்",notes:"சேமித்த குறிப்புகள்",
+    scores:"பயிற்சி மதிப்பெண்கள்",recent:"சமீபத்தில் பார்த்தவை",bookmarks:"தனிப்பட்ட புக்மார்க்குகள்",noItems:"இன்னும் எதுவும் இல்லை.",
+    saveNote:"குறிப்பைச் சேமி",notePh:"ஒரு குறிப்பை எழுதுங்கள்...",searchTitle:"தேடல்",searchPh:"தலைப்புகள், சூத்திரங்கள், குறிப்புகளைத் தேடுங்கள் — தமிழ் அல்லது ஆங்கிலம்",
+    noRes:"முடிவுகள் எதுவும் கிடைக்கவில்லை.",toggleDone:"முடிந்தது எனக் குறி",unmark:"குறியை நீக்கு",bookmark:"புக்மார்க்",
+    links_t:"எங்கள் இணையதளங்கள் & சேனல்",yt:"யூடியூப் சேனல்",oldSite:"முந்தைய பாடத் தள இணையதளம்",
+    visual:"காட்சி கற்றல்",neuralT:"நரம்பியல் வலையமைப்புகள்",aiT:"செயற்கை நுண்ணறிவு",cityT:"எதிர்கால நகரங்கள்",
+    contact:"தொடர்பு",contactTitle:"எங்களைத் தொடர்பு கொள்ளுங்கள்",whatsapp:"வாட்ஸ்அப்",call:"அழை",contactTxt:"கேள்விகளைக் கேளுங்கள் அல்லது நேரடியாகத் தொடர்பு கொள்ளுங்கள்.",
+    footer:"© Study with Amaan — கல்வி இயற்பியல் & கணிதம்",selectSubj:"ஒரு சூத்திரத்தைத் தேர்ந்தெடுக்கவும்"}
+};
+
+const CH = {
+  physics:[
+    ["pqu","Physical Quantities and Units","இயற்பியல் அளவுகளும் அலகுகளும்"],
+    ["meas","Measurements","அளவீடுகள்"],["vec","Vectors","வெக்டர்கள்"],
+    ["kin","Kinematics","இயக்கவியல்"],["dyn","Dynamics","இயங்கியல்"],["for","Forces","விசைகள்"],
+    ["wep","Work, Energy and Power","வேலை, ஆற்றல், திறன்"],["mom","Momentum","உந்தம்"],
+    ["circ","Circular Motion","வட்ட இயக்கம்"],["grav","Gravitation","ஈர்ப்பு"],
+    ["wav","Waves","அலைகள்"],["snd","Sound","ஒலி"],["therm","Thermal Physics","வெப்பவியல்"],
+    ["elec","Electricity","மின்சாரம்"],["mag","Magnetism","காந்தவியல்"],["mod","Modern Physics","நவீன இயற்பியல்"]
+  ],
+  maths:[
+    ["alg","Algebra","இயற்கணிதம்"],["fun","Functions","சார்புகள்"],["eqn","Equations","சமன்பாடுகள்"],
+    ["ineq","Inequalities","சமனின்மைகள்"],["trig","Trigonometry","முக்கோணவியல்"],["geo","Geometry","வடிவவியல்"],
+    ["cgeo","Coordinate Geometry","ஆய வடிவியல்"],["diff","Differentiation","வகையீடு"],["int","Integration","தொகையீடு"],
+    ["cplx","Complex Numbers","கலப்பெண்கள்"],["vmat","Vectors","வெக்டர்கள்"],["mat","Matrices","அணிகள்"],
+    ["prob","Probability","நிகழ்தகவு"],["stat","Statistics","புள்ளியியல்"]
+  ]
+};
+
+const FORMULAS = [
+  {en:"First equation of motion",ta:"இயக்கத்தின் முதல் சமன்பாடு",f:"v = u + at"},
+  {en:"Second equation of motion",ta:"இயக்கத்தின் இரண்டாம் சமன்பாடு",f:"s = ut + ½at²"},
+  {en:"Newton's second law",ta:"நியூட்டனின் இரண்டாம் விதி",f:"F = ma"},
+  {en:"Kinetic energy",ta:"இயக்க ஆற்றல்",f:"KE = ½mv²"},
+  {en:"Ohm's law",ta:"ஓமின் விதி",f:"V = IR"},
+  {en:"Quadratic formula",ta:"இருபடிச் சூத்திரம்",f:"x = (−b ± √(b²−4ac)) / 2a"},
+  {en:"Pythagorean identity",ta:"பிதகோரஸ் முற்றொருமை",f:"sin²θ + cos²θ = 1"},
+  {en:"Power",ta:"திறன்",f:"P = W / t"}
+];
+
+const UNITS = {
+  length:{m:1,km:1000,cm:0.01,mm:0.001,ft:0.3048,in:0.0254},
+  mass:{kg:1,g:0.001,mg:0.000001,lb:0.45359237},
+  time:{s:1,min:60,h:3600}
+};
+
+const MCQS = [
+  {q:{en:"SI unit of force is:",ta:"விசையின் SI அலகு:"},o:["Joule","Newton","Watt","Pascal"],a:1},
+  {q:{en:"The derivative of x² is:",ta:"x² இன் வகையீடு:"},o:["x","2x","x²/2","2"],a:1},
+  {q:{en:"Speed of light is approximately:",ta:"ஒளியின் வேகம் தோராயமாக:"},o:["3×10⁶ m/s","3×10⁸ m/s","3×10¹⁰ m/s","3×10⁴ m/s"],a:1},
+  {q:{en:"sin 90° equals:",ta:"sin 90° என்பது:"},o:["0","½","1","√2"],a:2}
+];
+
+let lang = localStorage.getItem("apwm-lang") || "en";
+let theme = localStorage.getItem("apwm-theme") || "dark";
+const store = {
+  get(k,d){try{return JSON.parse(localStorage.getItem("apwm-"+k))??d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem("apwm-"+k,JSON.stringify(v))}catch(e){}}
+};
+const t = k => UI[lang][k] || UI.en[k] || k;
+const nm = c => lang==="ta" ? c[2] : c[1];
+const esc = s => String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+
+function applyChrome(){
+  document.documentElement.lang = lang;
+  document.body.classList.toggle("ta", lang==="ta");
+  document.documentElement.setAttribute("data-theme", theme);
+  document.body.setAttribute("data-theme", theme);
+  if(theme==="light") document.documentElement.setAttribute("data-theme","light"); else document.documentElement.removeAttribute("data-theme");
+  document.getElementById("langSel").value = lang;
+  const routes = ["home","physics","maths","tools","search","dash"];
+  document.getElementById("links").innerHTML = routes.map(r=>`<a data-r="${r}">${t(r)}</a>`).join("");
+  document.getElementById("tagline").textContent = t("tagline");
+  document.getElementById("copy").textContent = t("footer");
+  document.getElementById("footLinks").innerHTML = routes.map(r=>`<a data-r="${r}">${t(r)}</a>`).join("");
+  document.querySelectorAll("[data-r]").forEach(a=>a.onclick=()=>{location.hash=a.dataset.r});
+  const cur = (location.hash||"#home").slice(1);
+  document.querySelectorAll("#links a").forEach(a=>a.classList.toggle("on",a.dataset.r===cur));
+}
+
+function viewed(id,name){
+  let r = store.get("recent",[]); r = [{id,name,at:Date.now()},...r.filter(x=>x.id!==id)].slice(0,8); store.set("recent",r);
+}
+function bookmarks(){return store.get("bm",[])}
+function toggleBm(id){let b=bookmarks(); b = b.includes(id)? b.filter(x=>x!==id) : [...b,id]; store.set("bm",b); route();}
+function doneList(){return store.get("done",[])}
+function toggleDone(id){let d=doneList(); d=d.includes(id)?d.filter(x=>x!==id):[...d,id]; store.set("done",d); route();}
+
+function card(id,title,sub,extra=""){
+  const bm = bookmarks().includes(id);
+  return `<div class="card" data-open="${id}"><button class="star" data-bm="${id}" aria-label="${t('bookmark')}">${bm?"★":"☆"}</button>
+    <h3>${esc(title)}</h3><p>${esc(sub)}</p>${extra}</div>`;
+}
+
+function subjectPage(subj){
+  const list = CH[subj];
+  const title = subj==="physics"?t("physics"):t("maths");
+  return `<section class="block fade"><h2>${title}</h2><p class="lead">${t("soonTxt")}</p>
+    <div class="grid">${list.map(c=>card(subj+":"+c[0],nm(c),t("comingBadge"),`<span class="badge">${t("comingBadge")}</span>`)).join("")}</div>
+    <div id="detail"></div></section>`;
+}
+
+function chapterDetail(key){
+  const [subj,id] = key.split(":");
+  const c = CH[subj].find(x=>x[0]===id);
+  if(!c) return "";
+  viewed(key,nm(c));
+  const done = doneList().includes(key);
+  const secs = ["secTheory","secDef","secFormula","secDiag","secWorked","secNum","secMcq","secEx","secPdf"];
+  return `<div class="panel detail fade"><div class="row" style="justify-content:space-between">
+    <h2>${esc(nm(c))}</h2>
+    <div class="row"><button class="btn ghost" data-done="${key}">${done?t("unmark"):t("toggleDone")}</button>
+    <button class="btn ghost" data-bm="${key}">${bookmarks().includes(key)?"★":"☆"} ${t("bookmark")}</button></div></div>
+    ${secs.map(s=>`<div class="sec"><h4>${t(s)}</h4><div class="tag2">⏳ ${t("comingBadge")} — ${t("soonTxt")}</div></div>`).join("")}
+    <p class="notice">${t("soon")}</p></div>`;
+}
+
+function formulaLib(){
+  return `<div class="grid">${FORMULAS.map((x,i)=>`<div class="card" data-flip="${i}"><h3>${lang==="ta"?x.ta:x.en}</h3>
+  <p style="font-size:1.15rem;color:var(--turq);font-family:serif;font-style:italic">${esc(x.f)}</p></div>`).join("")}</div>`;
+}
+
+function unitTool(){
+  return `<div class="row">
+    <input type="number" id="uv" value="1" step="any" style="width:120px" aria-label="${t('value')}">
+    <select id="uc">${Object.keys(UNITS).map(c=>`<option value="${c}">${c}</option>`).join("")}</select>
+    <select id="uf"></select><span class="tag2">→</span><select id="ut"></select>
+    <button class="btn" id="ubtn">${t("calc")}</button></div><div class="out" id="uout"></div>`;
+}
+
+function sciSafe(expr){
+  let e = expr.replace(/\s+/g,"").replace(/\^/g,"**");
+  e = e.replace(/\bpi\b/g,"Math.PI").replace(/\be\b(?![\w(])/g,"Math.E");
+  e = e.replace(/\b(sin|cos|tan)\(/g,(m,f)=>`Math.${f}(`).replace(/\b(sqrt|log|ln|exp)\(/g,(m,f)=>f==="ln"?"Math.log(":f==="log"?"Math.log10(":`Math.${f}(`);
+  if(!/^[0-9+\-*/().,%Math.PIEsincotaqrglnxp\s*]*$/.test(e)) return "Invalid";
+  if(/[a-df-hj-oq-z_]/i.test(e.replace(/Math\.\w+/g,""))) return "Invalid";
+  try{ const v=Function('"use strict";return ('+e+')')(); return Number.isFinite(v)? String(+v.toPrecision(12)) : "Error"; }catch(_){return "Error"}
+}
+
+function physCalc(){
+  return `<div class="row">
+    <select id="pf">
+      <option value="v">v = u + at</option><option value="s">s = ut + ½at²</option>
+      <option value="F">F = ma</option><option value="KE">KE = ½mv²</option><option value="P">P = W/t</option>
+    </select></div>
+    <div class="row" style="margin-top:10px" id="pIn"></div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="pbtn">${t("calc")}</button></div>
+    <div class="out" id="pout"></div>`;
+}
+const PH = {
+  v:[["u","u"],["a","a"],["t","t"]], s:[["u","u"],["a","a"],["t","t"]], F:[["m","m"],["a","a"]],
+  KE:[["m","m"],["v","v"]], P:[["W","W"],["t","t"]]
+};
+function physInputs(){
+  const f = document.getElementById("pf").value;
+  document.getElementById("pIn").innerHTML = PH[f].map(([id,l])=>`<label class="tag2">${l} <input type="number" step="any" id="p_${id}" value="0" style="width:110px"></label>`).join("");
+}
+function physCompute(){
+  const f = document.getElementById("pf").value;
+  const g = id => parseFloat(document.getElementById("p_"+id).value)||0;
+  let r;
+  if(f==="v") r = g("u")+g("a")*g("t");
+  if(f==="s") r = g("u")*g("t")+0.5*g("a")*g("t")**2;
+  if(f==="F") r = g("m")*g("a");
+  if(f==="KE") r = 0.5*g("m")*g("v")**2;
+  if(f==="P") r = g("t")? g("W")/g("t") : "Error";
+  document.getElementById("pout").textContent = (f==="P"&&!g("t"))? "t ≠ 0" : `${f} = ${+Number(r).toPrecision(8)}`;
+}
+
+function mathCalc(){
+  return `<div class="row"><input type="text" id="mexp" placeholder="${t('sciPh')}" style="flex:1;min-width:220px">
+  <button class="btn" id="mbtn">${t("calc")}</button></div><div class="out" id="mout"></div>
+  <div class="tag2" style="margin-top:8px">Supports + − × ÷ ^ ( ), sin, cos, tan, sqrt, log, ln, pi, e.</div>`;
+}
+
+function quadratic(){
+  return `<div class="row"><input type="number" id="qa" value="1" step="any" style="width:90px" placeholder="a">
+  <input type="number" id="qb" value="-3" step="any" style="width:90px" placeholder="b">
+  <input type="number" id="qc" value="2" step="any" style="width:90px" placeholder="c">
+  <span class="tag2">x² + ... = 0</span><button class="btn" id="qbtn">${t("solve")}</button></div><div class="out" id="qout"></div>`;
+}
+function solveQuad(){
+  const a=+document.getElementById("qa").value,b=+document.getElementById("qb").value,c=+document.getElementById("qc").value;
+  if(a===0) return "a ≠ 0";
+  const D=b*b-4*a*c;
+  if(D>=0){const s=Math.sqrt(D);return `x₁ = ${+((-b+s)/(2*a)).toFixed(6)}, x₂ = ${+((-b-s)/(2*a)).toFixed(6)}`;}
+  const re=(-b/(2*a)).toFixed(4), im=(Math.sqrt(-D)/(2*a)).toFixed(4);
+  return `x = ${re} ± ${im}i`;
+}
+
+let timerState={left:25*60,run:null};
+function timerTool(){
+  return `<div class="row"><input type="number" id="tmin" value="25" min="1" style="width:100px"><span class="tag2">min</span></div>
+  <div style="font-size:3rem;font-weight:800;margin:10px 0" id="tdisp">--:--</div>
+  <div class="row"><button class="btn" id="tstart">${t("start")}</button><button class="btn ghost" id="tpause">${t("pause")}</button><button class="btn ghost" id="treset">${t("reset")}</button></div>`;
+}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function tickTimer(){
+  if(timerState.left>0) timerState.left--;
+  const d=document.getElementById("tdisp"); if(d) d.textContent=fmt(timerState.left);
+  if(timerState.left<=0) clearInterval(timerState.run);
+}
+
+let mcqIdx=0, mcqScore=null, mcqAns={};
+function mcqTool(){
+  const qs = MCQS.map((q,i)=>`<div class="mcq"><p>${i+1}. ${esc(q.q[lang])}</p>${q.o.map((o,j)=>`<label><input type="radio" name="m${i}" value="${j}" ${mcqAns[i]===j?"checked":""}> ${esc(o)}</label>`).join("")}</div>`).join("");
+  const sc = mcqScore!==null ? `<div class="out">${mcqScore} / ${MCQS.length}</div><div class="bar"><i style="width:${mcqScore/MCQS.length*100}%"></i></div>` : "";
+  return `${qs}<div class="row" style="margin-top:12px"><button class="btn" id="mcqBtn">${t("check")}</button></div>${sc}`;
+}
+
+function dashboard(){
+  const done = doneList(), total = CH.physics.length+CH.maths.length;
+  const pct = Math.round(done.length/total*100);
+  const notes = store.get("notes",{});
+  const scores = store.get("scores",[]);
+  const rec = store.get("recent",[]);
+  const bm = bookmarks();
+  const name = k => { const [s,id]=k.split(":"); const c=CH[s]&&CH[s].find(x=>x[0]===id); return c?nm(c):k; };
+  return `<section class="block fade"><h2>${t("dashTitle")}</h2>
+  <div class="panel"><b>${t("progress")}</b><div class="bar"><i style="width:${pct}%"></i></div><div class="tag2">${pct}%</div></div>
+  <div class="stats" style="margin-top:20px">
+    <div class="stat"><b>${done.length}</b>${t("completed")}</div>
+    <div class="stat"><b>${scores.length? Math.round(scores.reduce((a,b)=>a+b,0)/scores.length*100/MCQS.length)+"%":"—"}</b>${t("scores")}</div>
+    <div class="stat"><b>${bm.length}</b>${t("bookmarks")}</div>
+  </div>
+  <div class="panel"><h3>${t("recent")}</h3>${rec.length? rec.map(r=>`<span class="pill">${esc(r.name)}</span>`).join("") : `<span class="tag2">${t("noItems")}</span>`}</div>
+  <div class="panel"><h3>${t("bookmarks")}</h3>${bm.length? bm.map(b=>`<span class="pill">★ ${esc(name(b))}</span>`).join("") : `<span class="tag2">${t("noItems")}</span>`}</div>
+  <div class="panel"><h3>${t("notes")}</h3>
+    <textarea id="noteTxt" placeholder="${t('notePh')}"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn" id="noteSave">${t("saveNote")}</button></div>
+    <div style="margin-top:12px">${Object.entries(notes).map(([k,v])=>`<div class="notice"><b>${esc(name(k)||k)}</b><br>${esc(v)}</div>`).join("") || `<span class="tag2">${t("noItems")}</span>`}</div>
+  </div></section>`;
+}
+
+function searchPage(){
+  return `<section class="block fade"><h2>${t("searchTitle")}</h2>
+  <input type="text" id="sq" placeholder="${t('searchPh')}" style="width:100%;margin-top:10px">
+  <div id="sres" style="margin-top:16px"></div></section>`;
+}
+function runSearch(q){
+  q=q.trim().toLowerCase(); const out=document.getElementById("sres");
+  if(!q){out.innerHTML="";return;}
+  const hits=[];
+  for(const s of ["physics","maths"]) CH[s].forEach(c=>{
+    if([c[1],c[2]].some(x=>x.toLowerCase().includes(q))) hits.push(`<div class="card" data-open="${s}:${c[0]}" style="margin-bottom:10px"><h3>${esc(nm(c))}</h3><p>${s==="physics"?t("physics"):t("maths")}</p></div>`);
+  });
+  FORMULAS.forEach(x=>{ if([x.en,x.ta,x.f].some(v=>v.toLowerCase().includes(q))) hits.push(`<div class="card" style="margin-bottom:10px"><h3>${esc(lang==="ta"?x.ta:x.en)}</h3><p style="font-family:serif;font-style:italic;color:var(--turq)">${esc(x.f)}</p></div>`); });
+  out.innerHTML = hits.length? hits.join("") : `<p class="tag2">${t("noRes")}</p>`;
+  wireDyn();
+}
+
+function homePage(){
+  const featured = [["physics:kin",nm(CH.physics[3])],["maths:diff",nm(CH.maths[7])],["physics:for",nm(CH.physics[5])]];
+  const fotd = FORMULAS[(new Date().getDate())%FORMULAS.length];
+  return `
+  <section class="hero fade"><div class="hero-bg" aria-hidden="true"></div>
+    <h1>${esc(t("heroH"))}</h1>
+    <div class="orb"><span></span><span></span><span></span><div class="formula">F = ma</div></div>
+    <p class="sub">${t("heroSub")}</p>
+    <div class="tag">${t("tagline")}</div>
+    <div class="row" style="justify-content:center;margin-top:24px"><button class="btn" data-r="physics">${t("physics")}</button><button class="btn ghost" data-r="maths">${t("maths")}</button></div>
+  </section>
+  <section class="block"><div class="panel"><h2>${t("welcome")}</h2><p class="lead" style="margin:0">${t("welcomeTxt")}</p></div></section>
+  <section class="block"><h2>${t("visual")}</h2><div class="grid gal">
+    ${[["neuron.jpg","neuralT"],["brain-ai.jpg","aiT"],["future-city.jpg","cityT"]].map(([f,k])=>`<div class="card"><img src="media/${f}" alt="" loading="lazy"><h3>${t(k)}</h3></div>`).join("")}
+  </div></section>
+  <section class="block"><h2>${t("subjects")}</h2><div class="grid">
+    ${card("subj:physics",t("physCards"),"16 "+t("physics"))}${card("subj:maths",t("mathCards"),"14 "+t("maths"))}</div></section>
+  <section class="block"><h2>${t("featured")}</h2><div class="grid">${featured.map(f=>card(f[0],f[1],t("comingBadge"))).join("")}</div></section>
+  <section class="block"><h2>${t("popular")}</h2><div class="grid">${[CH.physics[0],CH.physics[3],CH.maths[2]].map((c,i)=>card(["physics","physics","maths"][i]+":"+c[0],nm(c),t("comingBadge"))).join("")}</div></section>
+  <section class="block"><h2>${t("fotd")}</h2><div class="panel" style="text-align:center"><div style="font-size:1.6rem;font-family:serif;font-style:italic;color:var(--turq)">${esc(fotd.f)}</div><div class="tag2">${lang==="ta"?fotd.ta:fotd.en}</div></div></section>
+  <section class="block"><h2>${t("videos")}</h2><div class="panel" style="padding:12px"><video controls playsinline preload="metadata" src="media/intro.mp4" style="width:100%;border-radius:14px;display:block;background:#000"></video><div class="tag2" style="margin-top:8px;padding:0 6px">Study with Amaan — AI future documentary</div></div></section>
+  <section class="block"><h2>${t("practice")}</h2><div class="grid">${card("tool:mcq",t("mcq"),t("practice"))}${card("tool:eq",t("eqSolver"),t("tools"))}</div></section>
+  <section class="block"><h2>${t("links_t")}</h2><div class="row"><a class="btn ghost" href="https://www.youtube.com/@StudyWithamaan" target="_blank" rel="noopener">▶ ${t("yt")}</a><a class="btn ghost" href="https://jezadigitalservices-arch.github.io/studywithaman.github.io/" target="_blank" rel="noopener">🌐 ${t("oldSite")}</a></div></section>
+  <section class="block"><h2>${t("contactTitle")}</h2><div class="panel"><p class="lead" style="margin-bottom:14px">${t("contactTxt")}</p><div class="row"><a class="btn" href="https://wa.me/94715918797" target="_blank" rel="noopener">💬 ${t("whatsapp")}</a><a class="btn ghost" href="tel:+94715918797">📞 ${t("call")}: +94 715 918 797</a></div></div></section>
+  <section class="block"><h2>${t("studentRes")}</h2><div class="grid">${card("tool:formula",t("formulaLib"),t("tools"))}${card("tool:dash","Dashboard",t("dash"))}</div></section>`;
+}
+
+function toolsPage(){
+  return `<section class="block fade"><h2>${t("tools_title")}</h2><p class="lead">${t("toolsLead")}</p>
+  <div class="grid">
+   ${[["sci",t("sci")],["formula",t("formulaLib")],["unit",t("unitConv")],["phys",t("physCalc")],["math",t("mathCalc")],["eq",t("eqSolver")],["timer",t("timer")],["mcq",t("mcq")]].map(x=>card("tool:"+x[0],x[1],"")).join("")}
+  </div><div id="toolbox"></div></section>`;
+}
+function toolBody(id){
+  const map={
+    sci:`<h3>${t("sci")}</h3><div class="row" style="margin-top:10px"><input type="text" id="sciIn" placeholder="${t('sciPh')}" style="flex:1"><button class="btn" id="sciBtn">${t("sciBtn")}</button></div><div class="out" id="sciOut"></div>`,
+    formula:`<h3>${t("formulaLib")}</h3><div style="margin-top:10px">${formulaLib()}</div>`,
+    unit:`<h3>${t("unitConv")}</h3><div style="margin-top:10px">${unitTool()}</div>`,
+    phys:`<h3>${t("physCalc")}</h3><div style="margin-top:10px">${physCalc()}</div>`,
+    math:`<h3>${t("mathCalc")}</h3><div style="margin-top:10px">${mathCalc()}</div>`,
+    eq:`<h3>${t("eqSolver")}</h3><div style="margin-top:10px">${quadratic()}</div>`,
+    timer:`<h3>${t("timer")}</h3><div style="margin-top:10px">${timerTool()}</div>`,
+    mcq:`<h3>${t("mcq")}</h3><div style="margin-top:10px">${mcqTool()}</div>`
+  };
+  return map[id]? `<div class="panel fade">${map[id]}</div>` : "";
+}
+
+function wireDyn(){
+  const bind=(id,fn,ev="click")=>{const el=document.getElementById(id); if(el) el["on"+ev]=fn;};
+  document.querySelectorAll("[data-open]").forEach(el=>el.onclick=e=>{
+    if(e.target.dataset.bm) return;
+    const k=el.dataset.open;
+    if(k==="tool:dash"){ location.hash="dash"; return; }
+    if(k.startsWith("tool:")){ location.hash="tools"; setTimeout(()=>{openTool(k.slice(5));},0); return; }
+    if(k.startsWith("subj:")){ location.hash=k.slice(5); return; }
+    const [s]=k.split(":");
+    if(location.hash.slice(1)!==s){location.hash=s; setTimeout(()=>{openDetail(k)},0); return;}
+    openDetail(k);
+  });
+  document.querySelectorAll("[data-bm]").forEach(b=>b.onclick=e=>{e.stopPropagation(); toggleBm(b.dataset.bm);});
+  document.querySelectorAll("[data-done]").forEach(b=>b.onclick=()=>toggleDone(b.dataset.done));
+  document.querySelectorAll("[data-flip]").forEach(el=>el.onclick=()=>{el.classList.toggle("on")});
+  bind("ubtn",()=>{const v=+uv.value,c=uc.value,f=uf.value,to=ut.value; uout.textContent = `${v} ${f} = ${+((v*UNITS[c][f])/UNITS[c][to]).toPrecision(8)} ${to}`;});
+  bind("uc",()=>fillUnits(),"change");
+  bind("uf",()=>{},"change");
+  bind("pf",()=>{physInputs();},"change");
+  bind("pbtn",physCompute);
+  bind("mbtn",()=>{mout.textContent = sciSafe(mexp.value);});
+  bind("sciBtn",()=>{sciOut.textContent = sciSafe(sciIn.value);});
+  bind("qbtn",()=>{qout.textContent = solveQuad2();});
+  bind("tstart",()=>{clearInterval(timerState.run); timerState.left=+tmin.value*60; tdisp.textContent=fmt(timerState.left); timerState.run=setInterval(tickTimer,1000);});
+  bind("tpause",()=>clearInterval(timerState.run));
+  bind("treset",()=>{clearInterval(timerState.run); timerState.left=+tmin.value*60; tdisp.textContent=fmt(timerState.left);});
+  bind("mcqBtn",()=>{mcqScore=0; MCQS.forEach((q,i)=>{const s=document.querySelector(`input[name=m${i}]:checked`); if(s){mcqAns[i]=+s.value; if(+s.value===q.a) mcqScore++;}}); const sc=store.get("scores",[]); sc.push(mcqScore); store.set("scores",sc); toolBox();});
+  bind("noteSave",()=>{const n=store.get("notes",{}); const k=noteTxt.value.trim(); if(k){n["general:"+Date.now()]=k; store.set("notes",n); route();}});
+  const sq=document.getElementById("sq"); if(sq) sq.oninput=()=>runSearch(sq.value);
+  if(document.getElementById("uc")) fillUnits();
+  if(document.getElementById("pf")) physInputs();
+}
+function solveQuad2(){ return solveQuad(); }
+function fillUnits(){
+  const c=uc.value, opts=Object.keys(UNITS[c]).map(u=>`<option>${u}</option>`).join("");
+  uf.innerHTML=opts; ut.innerHTML=opts; ut.selectedIndex=Math.min(1,ut.options.length-1);
+}
+function openDetail(k){
+  const box=document.getElementById("detail")||document.getElementById("toolbox");
+  if(!box) return;
+  box.innerHTML=chapterDetail(k);
+  wireDyn();
+  box.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function openTool(id){
+  const box=document.getElementById("toolbox");
+  if(!box) return;
+  box.innerHTML=toolBody(id);
+  wireDyn();
+  box.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function toolBox(){ const b=document.getElementById("toolbox"); if(b) {b.innerHTML=toolBody("mcq");wireDyn();} }
+
+function route(){
+  applyChrome();
+  const r=(location.hash||"#home").slice(1);
+  const app=document.getElementById("app");
+  if(r==="physics") app.innerHTML=subjectPage("physics");
+  else if(r==="maths") app.innerHTML=subjectPage("maths");
+  else if(r==="tools") app.innerHTML=toolsPage();
+  else if(r==="search") app.innerHTML=searchPage();
+  else if(r==="dash") app.innerHTML=dashboard();
+  else app.innerHTML=homePage();
+  // card clicks to tool/subject pages handled in wireDyn
+  if(r==="dash"){ const b=document.getElementById("noteSave"); if(b) b.onclick=()=>{const n=store.get("notes",{}); const k=document.getElementById("noteTxt").value.trim(); if(k){n["general:"+Date.now()]=k; store.set("notes",n); route();}}; }
+  if(r==="tools"){ document.querySelectorAll("#app [data-open^='tool:']").forEach(el=>el.onclick=()=>openTool(el.dataset.open.slice(5))); }
+  wireDyn();
+  window.scrollTo({top:0});
+}
+
+document.getElementById("langSel").onchange=e=>{lang=e.target.value; localStorage.setItem("apwm-lang",lang); route();};
+document.getElementById("themeBtn").onclick=()=>{theme=theme==="dark"?"light":"dark"; localStorage.setItem("apwm-theme",theme); applyChrome();};
+window.addEventListener("hashchange",route);
+route();
+</script>
+</body>
+</html>
